@@ -68,6 +68,7 @@ const COLLECTOR_SLUGS: &[&str] = &[
     "grass",
     "herominers-kas",
     "herominers-prl",
+    "herominers-quantus",
     "honeygain",
     "idlepay",
     "iproyal",

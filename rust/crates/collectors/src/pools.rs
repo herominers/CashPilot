@@ -14,6 +14,7 @@ pub fn parse(slug: &str, input: &Input) -> Output {
         "2miners-etc" => two_miners(input, address),
         "herominers-kas" => hero_miners(input, "KAS", 8, kaspa_address(address)),
         "herominers-prl" => hero_miners(input, "PRL", 8, pearl_address(address)),
+        "herominers-quantus" => hero_miners(input, "QTC", 12, quantus_address(address)),
         "ocean" => ocean(input, address),
         "supportxmr" => support_xmr(input, address),
         "unmineable" => unmineable(input, address),
@@ -146,6 +147,13 @@ fn pearl_address(address: &str) -> bool {
         .strip_prefix("prl1")
         .and_then(|s| s.strip_prefix(['p', 'z']))
         .is_some_and(|s| s.len() == 58 && bech32(s))
+}
+
+// Quantus mainnet is SS58 with prefix 189, so an address is 49 base58 characters from "qz".
+fn quantus_address(address: &str) -> bool {
+    address
+        .strip_prefix("qz")
+        .is_some_and(|s| s.len() == 47 && base58(s))
 }
 
 /// One reader for every HeroMiners pool. They differ in coin, units and address format.

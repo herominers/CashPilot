@@ -28,7 +28,7 @@ IDLEPAY_REFUSED = "IdlePay refused the balance request"
 BEFORE_1440 = {("idlepay", "denied"): {"error_kind": "auth"}}
 # Collectors 3.x gained after the pinned references. A source without one has
 # nothing to replay, so its cases are skipped there. Any other mismatch still fails.
-ADDED_LATER = {"herominers-prl"}
+ADDED_LATER = {"herominers-prl", "herominers-quantus"}
 
 
 def require(ok, message):
@@ -303,7 +303,7 @@ async def main():
     require("vast-ai" in fixtures, "missing desktop fixture")
     require(
         {slug for slug, doc in fixtures.items() if any(c["expected"]["state"] == "unknown" for c in doc["cases"])}
-        == {"ocean", "supportxmr", "herominers-kas", "herominers-prl", "2miners-etc", "unmineable"},
+        == {"ocean", "supportxmr", "herominers-kas", "herominers-prl", "herominers-quantus", "2miners-etc", "unmineable"},
         "pool unknown-address coverage changed",
     )
     if args.desktop:
